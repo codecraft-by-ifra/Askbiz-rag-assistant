@@ -1,0 +1,580 @@
+{
+  "timestamp": "2026-12-18T15:09:39.994244+00:00",
+  "question_count": 25,
+  "use_llm_judge": false,
+  "summaries": {
+    "routing": [
+      {
+        "category": "sql",
+        "total": 10,
+        "passed": 10,
+        "accuracy": 100.0
+      },
+      {
+        "category": "document",
+        "total": 10,
+        "passed": 10,
+        "accuracy": 100.0
+      },
+      {
+        "category": "mixed",
+        "total": 5,
+        "passed": 5,
+        "accuracy": 100.0
+      },
+      {
+        "category": "overall",
+        "total": 25,
+        "passed": 25,
+        "accuracy": 100.0
+      }
+    ],
+    "correctness": [
+      {
+        "category": "sql",
+        "total": 10,
+        "passed": 9,
+        "accuracy": 90.0
+      },
+      {
+        "category": "document",
+        "total": 10,
+        "passed": 10,
+        "accuracy": 100.0
+      },
+      {
+        "category": "mixed",
+        "total": 5,
+        "passed": 5,
+        "accuracy": 100.0
+      },
+      {
+        "category": "overall",
+        "total": 25,
+        "passed": 24,
+        "accuracy": 96.0
+      }
+    ]
+  },
+  "retrieval_ablation": [
+    {
+      "method": "FTS-only",
+      "queries": 14,
+      "hits_at_5": 0,
+      "hit_rate_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "method": "Vector-only",
+      "queries": 14,
+      "hits_at_5": 14,
+      "hit_rate_at_5": 100.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "queries": 14,
+      "hits_at_5": 14,
+      "hit_rate_at_5": 100.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "method": "Hybrid + Gemini Reranker",
+      "queries": 14,
+      "hits_at_5": 14,
+      "hit_rate_at_5": 100.0,
+      "mrr_at_5": 1.0
+    }
+  ],
+  "results": [
+    {
+      "id": "sql_01",
+      "category": "sql",
+      "question": "How many total orders and total customers are currently in the AskBiz database?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 3195.49,
+      "answer_preview": "There are currently **1,000** total orders and **150** total customers in the AskBiz database."
+    },
+    {
+      "id": "sql_02",
+      "category": "sql",
+      "question": "What are the top 5 product categories by total line_total revenue across all order_items?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 2036.32,
+      "answer_preview": "Here are the top 5 product categories ranked by total revenue (`line_total` across all order items):\n\n1. **Home Office** \u2014 $75,861.00\n2. **Electronics** \u2014 $74,790.76\n3. **Audio & Headphones** \u2014 $57,837.80\n4. **Kitchen & Dining** \u2014 $49,741.4"
+    },
+    {
+      "id": "sql_03",
+      "category": "sql",
+      "question": "Which top 3 countries have the highest number of customers?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 1639.48,
+      "answer_preview": "The top 3 countries with the highest number of customers are:\n\n1. **United States** \u2013 76 customers\n2. **Canada** \u2013 20 customers\n3. **United Kingdom** \u2013 16 customers"
+    },
+    {
+      "id": "sql_04",
+      "category": "sql",
+      "question": "What is the status, shipping method, and total amount of order #1042?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 3666.22,
+      "answer_preview": "Here are the details for order #1042:\n\n* **Status:** Delayed\n* **Shipping Method:** Express\n* **Total Amount:** $629.98\n* **Order Date:** December 8, 2026\n* **Promised Delivery Date:** December 11, 2026"
+    },
+    {
+      "id": "sql_05",
+      "category": "sql",
+      "question": "How many orders were placed last calendar month?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 1262.58,
+      "answer_preview": "There were **193** orders placed last calendar month (November 2026)."
+    },
+    {
+      "id": "sql_06",
+      "category": "sql",
+      "question": "Which active products (is_active = true) are currently out of stock (stock_quantity = 0)?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 2935.55,
+      "answer_preview": "The following active products are currently out of stock (`stock_quantity = 0`):\n\n1. **StreamCam Pro 4K Autofocus Webcam**\n   - **SKU:** `ABZ-ELEC-007`\n   - **Unit Price:** $119.99\n   - **Stock Quantity:** 0\n\n2. **TrackTag Slim Luggage Trac"
+    },
+    {
+      "id": "sql_07",
+      "category": "sql",
+      "question": "Break down the number of payments and total payment amount by payment_method.",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 20158.69,
+      "answer_preview": "Here is the breakdown of payments by payment method, ordered by total payment amount:\n\n* **credit_card**: 491 payments, totaling **$195,687.17**\n* **paypal**: 208 payments, totaling **$85,063.65**\n* **debit_card**: 208 payments, totaling **"
+    },
+    {
+      "id": "sql_08",
+      "category": "sql",
+      "question": "What are the top 5 best-selling products by total units sold (sum of quantity)?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 10412.37,
+      "answer_preview": "Here are the top 5 best-selling products at AskBiz by total units sold:\n\n1. **ThermoProbe Smart Wireless Meat Thermometer** (SKU: `ABZ-KITC-006`) \u2014 **88 units** sold\n2. **PrecisionScan Portable Document Scanner** (SKU: `ABZ-ELEC-006`) \u2014 **7"
+    },
+    {
+      "id": "sql_09",
+      "category": "sql",
+      "question": "How many orders currently have status 'delayed' and what is their combined total_amount?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 11293.42,
+      "answer_preview": "There are **70** orders currently having the status `'delayed'`, with a combined total amount of **$29,238.13**."
+    },
+    {
+      "id": "sql_10",
+      "category": "sql",
+      "question": "Who are the top 3 customers by total order spending across all their orders?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "actual_tools": [
+        "sql_query"
+      ],
+      "routing_ok": true,
+      "correctness_ok": false,
+      "failures": [
+        "Missing SQL numeric value total_spent=7749.68",
+        "Missing SQL string label full_name='Aaron Bell'",
+        "Missing SQL numeric value total_spent=6561.66"
+      ],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 12721.63,
+      "answer_preview": "Here are the top 3 customers ranked by their total order spending (excluding cancelled orders):\n\n1. **Erin Steele** (Customer ID: 125)\n   - **Email:** `erin.steele.125@askbiz-customer.example`\n   - **Location:** Elainefurt, United States\n  "
+    },
+    {
+      "id": "doc_01",
+      "category": "document",
+      "question": "What is the standard return window, and how long is the return window for AskBiz Plus members?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 17354.52,
+      "answer_preview": "According to the AskBiz Return & Refund Policy (`return_policy.md`):\n\n* **Standard Return Window:** **30 calendar days** from the actual delivery date for most physical items.\n* **AskBiz Plus Members:** **45 calendar days** from the actual "
+    },
+    {
+      "id": "doc_02",
+      "category": "document",
+      "question": "What restocking fee applies to opened Electronics or Audio & Headphones returns without a defect, and what is the standard change-of-mind return shipping deduction?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 46114.22,
+      "answer_preview": "Based on AskBiz store policies (`return_policy.md`), the restocking fee and return shipping deductions for change-of-mind returns are as follows:\n\n1. **Restocking Fee for Opened Electronics or Audio & Headphones (Without a Defect):**\n   * A"
+    },
+    {
+      "id": "doc_03",
+      "category": "document",
+      "question": "Within how many minutes of placing an order can a customer cancel a pending order free of charge?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 10576.45,
+      "answer_preview": "A customer can cancel a pending order free of charge within **60 minutes** of placement while the order is still in `pending` status (*Source: `return_policy.md`, `faq.md`*)."
+    },
+    {
+      "id": "doc_04",
+      "category": "document",
+      "question": "How much does domestic Standard shipping cost and what order subtotal qualifies for free Standard shipping?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 25797.28,
+      "answer_preview": "According to the AskBiz **Shipping & Delivery Policy** (`shipping_policy.md`):\n\n* **Domestic Standard Shipping Cost:** **$6.99** flat rate (5\u20137 business days).\n* **Free Standard Shipping Threshold:** Free on orders of **$75.00 or more** (be"
+    },
+    {
+      "id": "doc_05",
+      "category": "document",
+      "question": "What is the same-day warehouse dispatch cutoff time and timezone, and which shipping tier is restricted to the 48 contiguous US states?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 8763.29,
+      "answer_preview": "According to the AskBiz shipping policy (`shipping_policy.md`):\n\n- **Warehouse Dispatch Cutoff Time & Timezone:** In-stock orders placed Monday through Friday before **2:00 PM EST** ship the same business day.\n- **Restricted Shipping Tier:*"
+    },
+    {
+      "id": "doc_06",
+      "category": "document",
+      "question": "How many AskBiz Gift Cards can be redeemed per order, what is the maximum gift card dollar cap per transaction, and what is the annual price of AskBiz Plus?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 29169.51,
+      "answer_preview": "Based on the AskBiz store policy documents (`faq.md`):\n\n* **Gift Cards per Order:** You may redeem a maximum of **2 gift cards per order**.\n* **Maximum Dollar Cap per Transaction:** The combined maximum redemption limit is **$500.00** per t"
+    },
+    {
+      "id": "doc_07",
+      "category": "document",
+      "question": "How long is the Standard Limited Warranty for Home Office standing desks versus Accessories, and what percentage of the item unit price does AskBiz Care+ cost?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 7645.37,
+      "answer_preview": "Based on the AskBiz store warranty policies (`warranty.md`):\n\n* **Home Office standing desks** (under the Home Office category) have a Standard Limited Warranty of **24 months (2 years)**.\n* **Accessories** have a Standard Limited Warranty "
+    },
+    {
+      "id": "doc_08",
+      "category": "document",
+      "question": "How many dead or stuck pixels qualify a monitor for warranty coverage, and what is the AskBiz Care+ deductible per accidental damage claim?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 4206.84,
+      "answer_preview": "Based on AskBiz store policies (`warranty.md`):\n\n1. **Dead or Stuck Pixels:** A monitor qualifies for warranty coverage if it has **3 or more dead or stuck pixels** anywhere on the screen, or **1 dead pixel** inside the central viewing zone"
+    },
+    {
+      "id": "doc_09",
+      "category": "document",
+      "question": "How long does AskBiz retain order and payment audit records, and after how many days are AI chat transcripts purged?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 11012.83,
+      "answer_preview": "Based on AskBiz store policies (`privacy_policy.md`):\n\n* **Order and Payment Audit Records:** Retained for **7 years** (purged or cryptographically anonymized after the statutory tax/audit window).\n* **AI Chat Transcripts:** Automatically p"
+    },
+    {
+      "id": "doc_10",
+      "category": "document",
+      "question": "What is AskBiz's policy on retail franchise licensing fees and partner commission rates?",
+      "expected_tools": [
+        "search_documents"
+      ],
+      "actual_tools": [
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 9881.61,
+      "answer_preview": "I couldn't find this in the policy documents"
+    },
+    {
+      "id": "mix_01",
+      "category": "mixed",
+      "question": "What is the current status, shipping method, and total amount of order #1042, and what compensation options is the customer eligible for under our delayed delivery policy?",
+      "expected_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "actual_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 69029.29,
+      "answer_preview": "Here are the details for **Order #1042** based on store records and the shipping policy (`shipping_policy.md`):\n\n### Order #1042 Status & Details\n* **Status:** `delayed`\n* **Shipping Method:** `express`\n* **Total Amount:** $629.98\n* **Order"
+    },
+    {
+      "id": "mix_02",
+      "category": "mixed",
+      "question": "Which products are included in order #1042, what categories do they belong to, and how long is the Standard Limited Warranty for those items?",
+      "expected_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "actual_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 3870.77,
+      "answer_preview": "Order #1042 includes the following products and categories:\n\n1. **AeroView 27-Inch 4K USB-C Monitor**\n   - **Category:** Electronics\n   - **Standard Limited Warranty Duration:** **12 months (1 year)** (Source: `warranty.md`)\n\n2. **QuietWave"
+    },
+    {
+      "id": "mix_03",
+      "category": "mixed",
+      "question": "Which active products in our catalog are currently out of stock (stock_quantity = 0), and how are warranty replacements handled if a defective product stays out of stock for more than 10 business days?",
+      "expected_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "actual_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 16941.87,
+      "answer_preview": "### Active Products Currently Out of Stock (`stock_quantity = 0`)\n\nAccording to our product inventory (`products` table), the active products currently out of stock are:\n\n1. **StreamCam Pro 4K Autofocus Webcam**\n   - **SKU:** `ABZ-ELEC-007`"
+    },
+    {
+      "id": "mix_04",
+      "category": "mixed",
+      "question": "Which countries appear in our customers table, and are all of them covered by AskBiz's domestic US or supported international shipping destinations?",
+      "expected_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "actual_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 14629.14,
+      "answer_preview": "According to the customers table, the 8 countries that appear in our database are:\n1. **Australia**\n2. **Canada**\n3. **France**\n4. **Germany**\n5. **Japan**\n6. **Netherlands**\n7. **United Kingdom**\n8. **United States**\n\nAccording to AskBiz's"
+    },
+    {
+      "id": "mix_05",
+      "category": "mixed",
+      "question": "How many payments in the database used 'gift_card', and what are the policy limits on how many gift cards and how much gift card value can be redeemed per order?",
+      "expected_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "actual_tools": [
+        "sql_query",
+        "search_documents"
+      ],
+      "routing_ok": true,
+      "correctness_ok": true,
+      "failures": [],
+      "judge_pass": null,
+      "judge_reason": "",
+      "steps": 2,
+      "latency_ms": 9670.01,
+      "answer_preview": "According to the database records, there are **93** payments that used 'gift_card'.\n\nAccording to the store policy (`faq.md`), the limits on redeeming AskBiz Gift Cards per order are:\n- A maximum of **2 gift cards** can be redeemed per orde"
+    }
+  ]
+}
